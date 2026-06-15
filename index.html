@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JASN Company | Engineering Tomorrow. Delivered Today.</title>
+    <meta name="description"
+        content="JASN Company — Engineering Tomorrow. Delivered Today. Explore our portfolio of professionally engineered digital solutions for businesses worldwide.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        :root {
+            /* JASN Dark Tech Theme — matching logo palette */
+            --primary-gradient: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+            --secondary-gradient: linear-gradient(135deg, #1d4ed8 0%, #0ea5e9 100%);
+            --accent-gradient: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
+
+            --bg-dark: #080d14;
+            --bg-deep: #020508;
+            --bg-card: #0d1826;
+            --bg-card-hover: #162035;
+
+            --text-main: #f0f6ff;
+            --text-secondary: #8eaac8;
+            --text-accent: #38bdf8;
+
+            --glass-bg: rgba(13, 24, 38, 0.75);
+            --glass-border: rgba(56, 189, 248, 0.10);
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2), 0 2px 4px -1px rgba(0, 0, 0, 0.1);
+            --card-hover-shadow: 0 24px 48px -8px rgba(14, 165, 233, 0.2);
+
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--text-main);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(8, 13, 20, 0.90);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 16px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass-border);
+            transition: var(--transition);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            width: 52px;
+            height: 52px;
+            border-radius: 10px;
+            object-fit: contain;
+            background: #000;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            box-shadow: 0 0 18px rgba(14, 165, 233, 0.35);
+        }
+
+        .logo-wordmark {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .logo-wordmark .brand-name {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: 2px;
+        }
+
+        .logo-wordmark .brand-sub {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 5px;
+            color: var(--text-accent);
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: var(--transition);
+            letter-spacing: 0.3px;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-accent);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border-radius: 50px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: #fff;
+            box-shadow: 0 4px 18px rgba(14, 165, 233, 0.4);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: var(--secondary-gradient);
+            opacity: 0;
+            z-index: -1;
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover::before { opacity: 1; }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(14, 165, 233, 0.55);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 30px;
+            height: 2px;
+            background: var(--text-main);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        /* ─── Hero Section ─── */
+        .hero {
+            padding: 200px 0 140px;
+            background: var(--bg-deep);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Animated grid background */
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            mask-image: linear-gradient(to bottom, transparent, black 30%, transparent);
+            z-index: 0;
+            animation: gridDrift 20s linear infinite;
+        }
+
+        @keyframes gridDrift {
+            0%   { background-position: 0 0; }
+            100% { background-position: 50px 50px; }
+        }
+
+        /* Blue glow orbs */
+        .hero-glow-1 {
+            position: absolute;
+            top: -10%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.18) 0%, transparent 70%);
+            filter: blur(80px);
+            z-index: 0;
+            animation: pulse 6s ease-in-out infinite alternate;
+        }
+
+        .hero-glow-2 {
+            position: absolute;
+            bottom: -20%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.14) 0%, transparent 70%);
+            filter: blur(80px);
+            z-index: 0;
+        }
+
+        @keyframes pulse {
+            0%  { opacity: 0.7; transform: translateX(-50%) scale(1); }
+            100%{ opacity: 1;   transform: translateX(-50%) scale(1.1); }
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* JASN Hero logo banner */
+        .hero-logo-banner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .hero-logo-banner img {
+            max-width: 680px;
+            width: 90%;
+            border-radius: 16px;
+            box-shadow: 0 0 60px rgba(14, 165, 233, 0.3);
+            border: 1px solid rgba(56, 189, 248, 0.15);
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(14, 165, 233, 0.1);
+            color: #60c8f8;
+            padding: 10px 24px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 50px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(14, 165, 233, 0.25);
+            backdrop-filter: blur(4px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            letter-spacing: 0.5px;
+        }
+
+        .hero-badge i { margin-right: 10px; color: #38bdf8; }
+
+        .hero h1 {
+            font-size: 5rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 25px;
+            letter-spacing: -2px;
+        }
+
+        .hero h1 span {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 50px;
+            font-weight: 400;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 70px;
+            padding: 40px;
+            background: rgba(13, 24, 38, 0.6);
+            border-radius: 24px;
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(12px);
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 0 40px rgba(14, 165, 233, 0.08);
+        }
+
+        .hero-stats .stat h3 {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff 0%, #38bdf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+        }
+
+        .hero-stats .stat p {
+            font-size: 0.85rem;
+            color: var(--text-accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        /* ─── Notice Banner ─── */
+        .notice-banner {
+            background: rgba(14, 165, 233, 0.08);
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid rgba(14, 165, 233, 0.15);
+            position: relative;
+            z-index: 10;
+        }
+
+        .notice-banner p {
+            font-size: 0.95rem;
+            color: #60c8f8;
+            font-weight: 500;
+        }
+
+        /* ─── Portfolio Section ─── */
+        .portfolio {
+            padding: 140px 0;
+            background: var(--bg-dark);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-subtitle {
+            display: inline-block;
+            color: var(--text-accent);
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 16px;
+            background: rgba(56, 189, 248, 0.08);
+            padding: 8px 18px;
+            border-radius: 50px;
+            border: 1px solid rgba(56, 189, 248, 0.15);
+        }
+
+        .section-header h2 {
+            font-size: 3.5rem;
+            margin-bottom: 24px;
+            background: linear-gradient(to right, #fff, #8eaac8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            font-size: 1.15rem;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        /* Filter Buttons */
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 60px;
+        }
+
+        .filter-btn {
+            padding: 11px 28px;
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary-gradient);
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 4px 18px rgba(14, 165, 233, 0.35);
+        }
+
+        /* Portfolio Grid */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 40px;
+        }
+
+        .portfolio-card {
+            background: var(--bg-card);
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--card-hover-shadow);
+            border-color: rgba(14, 165, 233, 0.3);
+            background: var(--bg-card-hover);
+        }
+
+        .portfolio-image {
+            position: relative;
+            height: 260px;
+            overflow: hidden;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .portfolio-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .portfolio-card:hover .portfolio-image img { transform: scale(1.06); }
+
+        .portfolio-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(8, 13, 20, 0.65);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .portfolio-card:hover .portfolio-overlay { opacity: 1; }
+
+        .portfolio-overlay a {
+            width: 70px;
+            height: 70px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--bg-dark);
+            font-size: 1.5rem;
+            transition: var(--transition);
+            transform: scale(0.8);
+        }
+
+        .portfolio-overlay a:hover {
+            transform: scale(1.05);
+            background: var(--primary-gradient);
+            color: #fff;
+        }
+
+        .portfolio-category {
+            position: absolute;
+            top: 18px;
+            left: 18px;
+            background: rgba(8, 13, 20, 0.92);
+            color: #fff;
+            padding: 7px 16px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 10;
+            border: 1px solid rgba(56, 189, 248, 0.15);
+        }
+
+        .portfolio-content { padding: 30px; }
+
+        .portfolio-content h3 {
+            font-size: 1.35rem;
+            margin-bottom: 12px;
+            color: var(--text-main);
+            transition: var(--transition);
+        }
+
+        .portfolio-card:hover .portfolio-content h3 {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .portfolio-content p {
+            color: var(--text-secondary);
+            font-size: 0.98rem;
+            margin-bottom: 24px;
+        }
+
+        .portfolio-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+
+        .portfolio-tags span {
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-secondary);
+            padding: 7px 14px;
+            font-size: 0.78rem;
+            border-radius: 50px;
+            font-weight: 500;
+            border: 1px solid transparent;
+            transition: var(--transition);
+        }
+
+        .portfolio-card:hover .portfolio-tags span {
+            background: rgba(14, 165, 233, 0.1);
+            border-color: rgba(14, 165, 233, 0.25);
+            color: #7dd3fc;
+        }
+
+        /* ─── Services Section ─── */
+        .services {
+            padding: 100px 0 140px;
+            background: linear-gradient(to bottom, var(--bg-dark), var(--bg-deep));
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .service-card {
+            text-align: center;
+            padding: 50px 28px;
+            border-radius: 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--primary-gradient);
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .service-card:hover::before { transform: scaleX(1); }
+
+        .service-card:hover {
+            transform: translateY(-12px);
+            background: var(--bg-card-hover);
+            border-color: rgba(14, 165, 233, 0.25);
+            box-shadow: var(--card-hover-shadow);
+        }
+
+        .service-icon {
+            width: 90px;
+            height: 90px;
+            background: rgba(13, 24, 38, 0.6);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            transition: var(--transition);
+            border: 1px solid var(--glass-border);
+        }
+
+        .service-card:hover .service-icon {
+            background: var(--primary-gradient);
+            border-color: transparent;
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 8px 24px rgba(14, 165, 233, 0.35);
+        }
+
+        .service-icon i {
+            font-size: 2.4rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-icon i {
+            -webkit-text-fill-color: #fff;
+            color: #fff;
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--text-main);
+        }
+
+        .service-card p {
+            color: var(--text-secondary);
+            font-size: 0.97rem;
+        }
+
+        /* ─── CTA / Contact Section ─── */
+        .cta {
+            padding: 120px 0;
+            position: relative;
+            background: var(--bg-dark);
+            text-align: center;
+        }
+
+        .cta .container {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.08) 0%, rgba(37, 99, 235, 0.08) 100%);
+            border: 1px solid rgba(56, 189, 248, 0.12);
+            border-radius: 40px;
+            padding: 100px 40px;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+        }
+
+        .cta .container::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0;
+            width: 50%;
+            height: 100%;
+            background: radial-gradient(circle at top right, rgba(14, 165, 233, 0.15), transparent 60%);
+            z-index: 0;
+        }
+
+        .cta h2 {
+            font-size: 3.5rem;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 650px;
+            margin: 0 auto 40px;
+            position: relative;
+            z-index: 1;
+            font-weight: 300;
+        }
+
+        .cta .btn {
+            position: relative;
+            z-index: 1;
+            padding: 16px 40px;
+            font-size: 1.05rem;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: var(--text-main);
+            background: rgba(8, 13, 20, 0.7);
+            padding: 14px 26px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .info-item:hover {
+            transform: translateY(-5px);
+            background: rgba(13, 24, 38, 0.9);
+            border-color: rgba(14, 165, 233, 0.3);
+            box-shadow: 0 8px 24px rgba(14, 165, 233, 0.15);
+        }
+
+        .info-item i { color: var(--text-accent); font-size: 1.2rem; }
+
+        /* Social Links in CTA */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 36px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 1.15rem;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            color: #fff;
+            background: var(--primary-gradient);
+            border-color: transparent;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(14, 165, 233, 0.35);
+        }
+
+        /* ─── Footer ─── */
+        .footer {
+            background: #020508;
+            padding: 70px 0 36px;
+            text-align: center;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 28px;
+            text-decoration: none;
+        }
+
+        .footer-logo img {
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            object-fit: contain;
+            background: #000;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .footer-logo .brand-name {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: 2px;
+        }
+
+        .footer-logo .brand-sub {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.55rem;
+            font-weight: 600;
+            letter-spacing: 5px;
+            color: var(--text-accent);
+            text-transform: uppercase;
+            display: block;
+        }
+
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin-bottom: 36px;
+        }
+
+        .footer-social a {
+            width: 52px;
+            height: 52px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 1.15rem;
+        }
+
+        .footer-social a:hover {
+            color: #fff;
+            background: var(--primary-gradient);
+            transform: translateY(-5px);
+            border-color: transparent;
+            box-shadow: 0 8px 20px rgba(14, 165, 233, 0.3);
+        }
+
+        .footer-slogan {
+            color: var(--text-accent);
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            font-style: italic;
+        }
+
+        .footer p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            opacity: 0.5;
+        }
+
+        /* ─── Responsive Design ─── */
+        @media (max-width: 1024px) {
+            .hero h1 { font-size: 4rem; }
+            .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .navbar { padding: 14px 0; }
+
+            .nav-links {
+                position: fixed;
+                top: 75px;
+                left: 0; right: 0;
+                background: var(--bg-deep);
+                flex-direction: column;
+                padding: 40px;
+                gap: 25px;
+                border-bottom: 1px solid var(--glass-border);
+                transform: translateY(-150%);
+                transition: transform 0.4s ease-in-out;
+                z-index: 999;
+                opacity: 0;
+            }
+
+            .nav-links.active { transform: translateY(0); opacity: 1; }
+            .navbar .btn { display: none; }
+            .hamburger { display: flex; }
+
+            .hero { padding: 160px 0 100px; }
+            .hero h1 { font-size: 2.8rem; }
+            .hero p { font-size: 1.05rem; }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 28px;
+                padding: 30px;
+            }
+
+            .section-header h2 { font-size: 2.5rem; }
+
+            .portfolio-grid, .services-grid { grid-template-columns: 1fr; }
+
+            .contact-info { flex-direction: column; gap: 14px; align-items: center; }
+
+            .cta .container { padding: 60px 20px; }
+            .cta h2 { font-size: 2.2rem; }
+
+            .hero-logo-banner img { max-width: 95%; }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 2.2rem; }
+            .section-header h2 { font-size: 2rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo">
+                <img src="jasn_logo.png" alt="JASN Company Logo" class="logo-img" onerror="this.style.display='none'">
+                <div class="logo-wordmark">
+                    <span class="brand-name">JASN</span>
+                    <span class="brand-sub">COMPANY</span>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="https://wa.me/9779743630047?text=Hi%2C%20I%27m%20interested%20in%20JASN%20Company%20services."
+                class="btn btn-primary" target="_blank" id="nav-cta-btn">
+                <i class="fab fa-whatsapp" style="margin-right:8px;"></i> WhatsApp Us
+            </a>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-glow-1"></div>
+        <div class="hero-glow-2"></div>
+        <div class="container">
+            <!-- JASN Banner Image -->
+            <div class="hero-logo-banner">
+                <img src="jasn_banner.png" alt="JASN Company — Engineering Tomorrow. Delivered Today."
+                    onerror="this.style.display='none'">
+            </div>
+
+            <span class="hero-badge" id="hero-badge-label">
+                <i class="fas fa-globe"></i> Global Digital Engineering Partner
+            </span>
+            <h1>We Engineer <span>Digital Solutions</span> for Your Business</h1>
+            <p>JASN Company delivers premium, enterprise-grade websites and digital solutions to businesses worldwide.
+                Explore our portfolio of showcase projects and let us build something extraordinary for you.</p>
+            <a href="#portfolio" class="btn btn-primary" id="hero-explore-btn">
+                Explore Our Work <i class="fas fa-arrow-down" style="margin-left: 8px;"></i>
+            </a>
+
+            <div class="hero-stats">
+                <div class="stat">
+                    <h3>15+</h3>
+                    <p>Showcase Projects</p>
+                </div>
+                <div class="stat">
+                    <h3>100%</h3>
+                    <p>Responsive</p>
+                </div>
+                <div class="stat">
+                    <h3>24/7</h3>
+                    <p>Global Support</p>
+                </div>
+                <div class="stat">
+                    <h3>∞</h3>
+                    <p>Possibilities</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notice Banner -->
+    <div class="notice-banner">
+        <p><i class="fas fa-info-circle"></i> <strong>Note:</strong> These are <strong>SHOWCASE PORTFOLIO WEBSITES</strong>
+            built by JASN Company. Click any project to see the live demo.</p>
+    </div>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="portfolio">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Our Portfolio</span>
+                <h2>Showcase Websites</h2>
+                <p>A curated selection of professionally engineered websites across diverse industries — each responsive,
+                    fast, and fully customizable for your business.</p>
+            </div>
+
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all" id="filter-all">All Projects</button>
+                <button class="filter-btn" data-filter="healthcare" id="filter-healthcare">Healthcare</button>
+                <button class="filter-btn" data-filter="hospitality" id="filter-hospitality">Hospitality</button>
+                <button class="filter-btn" data-filter="professional" id="filter-professional">Professional</button>
+                <button class="filter-btn" data-filter="lifestyle" id="filter-lifestyle">Lifestyle</button>
+            </div>
+
+            <div class="portfolio-grid">
+                <!-- 1. Dental Clinic -->
+                <div class="portfolio-card" data-category="healthcare">
+                    <div class="portfolio-image">
+                        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=600"
+                            alt="Dental Clinic Website">
+                        <span class="portfolio-category">Healthcare</span>
+                        <div class="portfolio-overlay">
+                            <a href="01-dental-clinic/index.html" target="_blank" id="card-dental-link"><i
+                                    class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Dental Clinic Website</h3>
+                        <p>Modern website for dentists with appointment booking, services showcase, and doctor profiles.</p>
+                        <div class="portfolio-tags">
+                            <span>Dentist</span><span>Clinic</span><span>Booking</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Restaurant -->
+                <div class="portfolio-card" data-category="hospitality">
+                    <div class="portfolio-image">
+                        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600"
+                            alt="Restaurant Website">
+                        <span class="portfolio-category">Hospitality</span>
+                        <div class="portfolio-overlay">
+                            <a href="02-restaurant/index.html" target="_blank" id="card-restaurant-link"><i
+                                    class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Restaurant Website</h3>
+                        <p>Elegant restaurant website with interactive menu, photo gallery, and table reservation system.</p>
+                        <div class="portfolio-tags">
+                            <span>Restaurant</span><span>Menu</span><span>Reservation</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Law Firm -->
+                <div class="portfolio-card" data-category="professional">
+                    <div class="portfolio-image">
+                        <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=600"
+                            alt="Law Firm Website">
+                        <span class="portfolio-category">Professional</span>
+                        <div class="portfolio-overlay">
+                            <a href="03-law-firm/index.html" target="_blank" id="card-law-link"><i
+                                    class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Law Firm Website</h3>
+                        <p>Professional law firm website with practice areas, attorney profiles, and consultation form.</p>
+                        <div class="portfolio-tags">
+                            <span>Lawyer</span><span>Legal</span><span>Consultation</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Coaching Institute -->
+                <div class="portfolio-card" data-category="professional">
+                    <div class="portfolio-image">
+                        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=600"
+                            alt="Coaching Institute Website">
+                        <span class="portfolio-category">Education</span>
+                        <div class="portfolio-overlay">
+                            <a href="04-coaching-institute/index.html" target="_blank" id="card-coaching-link"><i
+                                    class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Coaching Institute Website</h3>
+                        <p>Education website with courses, faculty profiles, results showcase, and admission form.</p>
+                        <div class="portfolio-tags">
+                            <span>Education</span><span>Courses</span><span>Admission</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Real Estate -->
+                <div class="portfolio-card" data-category="professional">
+                    <div class="portfolio-image">
+                        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600"
+                            alt="Real Estate Website">
+                        <span class="portfolio-category">Real Estate</span>
+                        <div class="portfolio-overlay">
+                            <a href="05-real-estate/index.html" target="_blank" id="card-realestate-link"><i
+                                    class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Real Estate Website</h3>
+                        <p>Property listing website with search filters, property cards, and inquiry form.</p>
+                        <div class="portfolio-tags">
+                            <span>Property</span><span>Listings</span><span>Search</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. Beauty Salon -->
+                <div class="portfolio-card" data-category="lifestyle">
+                    <div class="portfolio-image">
+                        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600"
+                            alt="Beauty Salon Website">
+                        <span class="portfolio-category">Lifestyle</span>
+                        <div class="portfolio-overlay">
+                            <a href="06-beauty-salon/index.html" target="_blank" id="card-salon-link"><i
+                                    class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Beauty Salon Website</h3>
+                        <p>Elegant salon website with services, pricing, gallery, and appointment booking.</p>
+                        <div class="portfolio-tags">
+                            <span>Salon</span><span>Beauty</span><span>Booking</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7. Photography -->
+                <div class="portfolio-card" data-category="lifestyle">
+                    <div class="portfolio-image">
+                        <img src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?w=600"
+                            alt="Photography Website">
+                        <span class="portfolio-category">Creative</span>
+                        <div class="portfolio-overlay">
+                            <a href="07-photography/index.html" target="_blank" id="card-photo-link"><i
+                                    class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Photography Portfolio</h3>
+                        <p>Stunning portfolio website with gallery filters, lightbox, and service packages.</p>
+                        <div class="portfolio-tags">
+                            <span>Photography</span><span>Portfolio</span><span>Gallery</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 8. Organic Farm -->
+                <div class="portfolio-card" data-category="lifestyle">
+                    <div class="portfolio-image">
+                        <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=600"
+                            alt="Organic Farm Website">
+                        <span class="portfolio-category">Agriculture</span>
+                        <div class="portfolio-overlay">
+                            <a href="08-organic-farm/index.html" target="_blank" id="card-farm-link"><i
+                                    class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Organic Farm Website</h3>
+                        <p>Farm website with product catalog, farm visit info, and order form.</p>
+                        <div class="portfolio-tags">
+                            <span>Farm</span><span>Organic</span><span>Products</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 9. Trekking Agency -->
+                <div class="portfolio-card" data-category="hospitality">
+                    <div class="portfolio-image">
+                        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600"
+                            alt="Trekking Agency Website">
+                        <span class="portfolio-category">Tourism</span>
+                        <div class="portfolio-overlay">
+                            <a href="09-trekking-agency/index.html" target="_blank" id="card-trek-link"><i
+                                    class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Trekking Agency Website</h3>
+                        <p>Adventure tourism website with trek packages, gallery, and booking inquiry.</p>
+                        <div class="portfolio-tags">
+                            <span>Trekking</span><span>Tours</span><span>Adventure</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 10. Cafe -->
+                <div class="portfolio-card" data-category="hospitality">
+                    <div class="portfolio-image">
+                        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600" alt="Cafe Website">
+                        <span class="portfolio-category">Hospitality</span>
+                        <div class="portfolio-overlay">
+                            <a href="10-cafe/index.html" target="_blank" id="card-cafe-link"><i
+                                    class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Cafe Website</h3>
+                        <p>Cozy cafe website with menu tabs, events section, and table reservation.</p>
+                        <div class="portfolio-tags">
+                            <span>Cafe</span><span>Coffee</span><span>Menu</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 11. Hotel/Homestay -->
+                <div class="portfolio-card" data-category="hospitality">
+                    <div class="portfolio-image">
+                        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600"
+                            alt="Hotel Website">
+                        <span class="portfolio-category">Hospitality</span>
+                        <div class="portfolio-overlay">
+                            <a href="11-hotel-homestay/index.html" target="_blank" id="card-hotel-link"><i
+                                    class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Hotel &amp; Homestay Website</h3>
+                        <p>Accommodation website with room listings, experiences, and booking form.</p>
+                        <div class="portfolio-tags">
+                            <span>Hotel</span><span>Homestay</span><span>Booking</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 12. Gym/Fitness -->
+                <div class="portfolio-card" data-category="lifestyle">
+                    <div class="portfolio-image">
+                        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600" alt="Gym Website">
+                        <span class="portfolio-category">Fitness</span>
+                        <div class="portfolio-overlay">
+                            <a href="12-gym-fitness/index.html" target="_blank" id="card-gym-link"><i
+                                    class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Gym &amp; Fitness Website</h3>
+                        <p>Fitness center website with programs, trainers, pricing plans, and membership form.</p>
+                        <div class="portfolio-tags">
+                            <span>Gym</span><span>Fitness</span><span>Membership</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 13. Architect -->
+                <div class="portfolio-card" data-category="professional">
+                    <div class="portfolio-image">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600"
+                            alt="Architect Website">
+                        <span class="portfolio-category">Professional</span>
+                        <div class="portfolio-overlay">
+                            <a href="13-architect/index.html" target="_blank" id="card-arch-link"><i
+                                    class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Architect Portfolio Website</h3>
+                        <p>Architecture firm website with project portfolio, services, and inquiry form.</p>
+                        <div class="portfolio-tags">
+                            <span>Architect</span><span>Design</span><span>Portfolio</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 14. Chartered Accountant -->
+                <div class="portfolio-card" data-category="professional">
+                    <div class="portfolio-image">
+                        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600" alt="CA Website">
+                        <span class="portfolio-category">Finance</span>
+                        <div class="portfolio-overlay">
+                            <a href="14-chartered-accountant/index.html" target="_blank" id="card-ca-link"><i
+                                    class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Chartered Accountant Website</h3>
+                        <p>CA firm website with services, team profiles, tax resources, and consultation form.</p>
+                        <div class="portfolio-tags">
+                            <span>CA</span><span>Tax</span><span>Finance</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 15. Doctor -->
+                <div class="portfolio-card" data-category="healthcare">
+                    <div class="portfolio-image">
+                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=600"
+                            alt="Doctor Website">
+                        <span class="portfolio-category">Healthcare</span>
+                        <div class="portfolio-overlay">
+                            <a href="15-doctor/index.html" target="_blank" id="card-doctor-link"><i
+                                    class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Doctor Personal Website</h3>
+                        <p>Personal branding website for doctors with experience, services, and appointment booking.</p>
+                        <div class="portfolio-tags">
+                            <span>Doctor</span><span>Medical</span><span>Appointment</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">What We Offer</span>
+                <h2>Our Services</h2>
+                <p>End-to-end digital engineering solutions for forward-thinking businesses around the globe.</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card" id="service-webdesign">
+                    <div class="service-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Website Design</h3>
+                    <p>Custom, modern, and responsive website designs engineered to elevate your brand globally.</p>
+                </div>
+                <div class="service-card" id="service-mobile">
+                    <div class="service-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Mobile Responsive</h3>
+                    <p>Pixel-perfect experiences across all devices — mobile, tablet, and desktop.</p>
+                </div>
+                <div class="service-card" id="service-seo">
+                    <div class="service-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>SEO Optimized</h3>
+                    <p>Search-engine optimized websites that help your customers find you with ease worldwide.</p>
+                </div>
+                <div class="service-card" id="service-support">
+                    <div class="service-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>24/7 Global Support</h3>
+                    <p>Round-the-clock enterprise support with redundant, always-on dedicated assistance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA / Contact Section -->
+    <section id="contact" class="cta">
+        <div class="container">
+            <h2>Ready to Engineer Your Digital Future?</h2>
+            <p>Let's build something extraordinary together. Contact JASN Company and get a professional website
+                customized for your business — delivered today.</p>
+            <a href="https://wa.me/9779743630047?text=Hi%2C%20I%27m%20interested%20in%20JASN%20Company%20services."
+                class="btn btn-primary" target="_blank" id="cta-whatsapp-btn">
+                <i class="fab fa-whatsapp" style="margin-right:8px;"></i> Chat on WhatsApp
+            </a>
+
+            <div class="contact-info">
+                <a href="https://wa.me/9779743630047" class="info-item" target="_blank" id="contact-whatsapp">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>+977 9743630047</span>
+                </a>
+                <a href="mailto:tensioncompany@gmail.com" class="info-item" id="contact-email">
+                    <i class="fas fa-envelope"></i>
+                    <span>tensioncompany@gmail.com</span>
+                </a>
+                <a href="https://jasn.company" class="info-item" target="_blank" id="contact-website">
+                    <i class="fas fa-globe"></i>
+                    <span>jasn.company</span>
+                </a>
+            </div>
+
+            <div class="social-links">
+                <a href="https://facebook.com/jasncompany" class="social-link" target="_blank" id="social-fb" title="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="https://instagram.com/jasncompany" class="social-link" target="_blank" id="social-ig" title="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://tiktok.com/@jasncompany" class="social-link" target="_blank" id="social-tiktok" title="TikTok">
+                    <i class="fab fa-tiktok"></i>
+                </a>
+                <a href="https://wa.me/9779743630047" class="social-link" target="_blank" id="social-wa" title="WhatsApp">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <a href="#" class="footer-logo">
+                <img src="jasn_logo.png" alt="JASN Company" onerror="this.style.display='none'">
+                <div>
+                    <span class="brand-name">JASN</span>
+                    <span class="brand-sub">COMPANY</span>
+                </div>
+            </a>
+
+            <div class="footer-social">
+                <a href="https://facebook.com/jasncompany" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://instagram.com/jasncompany" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://tiktok.com/@jasncompany" target="_blank" title="TikTok"><i class="fab fa-tiktok"></i></a>
+                <a href="https://wa.me/9779743630047" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://jasn.company" target="_blank" title="Website"><i class="fas fa-globe"></i></a>
+            </div>
+
+            <p class="footer-slogan">"Engineering Tomorrow. Delivered Today."</p>
+            <p>&copy; 2025 JASN Company. All Rights Reserved. | Global Digital Engineering</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Navigation Toggle
+        function toggleMenu() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        }
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.querySelector('.nav-links').classList.remove('active');
+            });
+        });
+
+        // Portfolio Filter
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const portfolioCards = document.querySelectorAll('.portfolio-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.getAttribute('data-filter');
+                portfolioCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'block';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }, 10);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerOffset = 80;
+                    const elementPosition = target.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                    window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Animate cards on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.portfolio-card, .service-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(2, 5, 8, 0.97)';
+                navbar.style.boxShadow = '0 4px 30px rgba(14, 165, 233, 0.1)';
+            } else {
+                navbar.style.background = 'rgba(8, 13, 20, 0.90)';
+                navbar.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+
+</html>
